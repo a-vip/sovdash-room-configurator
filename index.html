@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SovDash Custom Intelligence Room Configurator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="dark">
+  <div class="cfg-shell">
+    <header class="cfg-top">
+      <div>
+        <div class="cfg-kicker">SOVEREIGN ARCHITECTURE STUDIO // WHITE-LABEL BUILD CONFIGURATOR</div>
+        <h1>Deploy Your Custom Intelligence Room</h1>
+      </div>
+      <div class="cfg-badges">
+        <span class="cfg-badge">2–4 WEEK PILOT</span>
+        <span class="cfg-badge">ZERO LOCK-IN</span>
+        <span class="cfg-badge accent">VPC / ON-PREM READY</span>
+      </div>
+    </header>
+
+    <div class="cfg-grid">
+      <!-- LEFT: CONFIGURATION CONTROLS -->
+      <div class="cfg-controls">
+        <section class="cfg-card">
+          <div class="cfg-step-title">01 · Mission / Industry Blueprint</div>
+          <div class="preset-grid" id="preset-grid"></div>
+          <div id="custom-industry-box" class="custom-box hidden">
+            <label>
+              <span>Bespoke Domain / Industry</span>
+              <input type="text" id="custom-domain-input" placeholder="e.g., Cold-Chain Pharma, Aviation Leasing, Grid Utilities" />
+            </label>
+            <label>
+              <span>Tracked Assets / Entities</span>
+              <input type="text" id="custom-entities-input" placeholder="e.g., 400 Refrigerated Depots + Customs Checkpoints" />
+            </label>
+          </div>
+        </section>
+
+        <section class="cfg-card">
+          <div class="cfg-step-title">02 · Spatial Engine &amp; Viewport Scope</div>
+          <div class="scope-row" id="scope-row"></div>
+        </section>
+
+        <section class="cfg-card">
+          <div class="cfg-step-title">03 · Data Feeds, AI &amp; Delivery Modules</div>
+          <div class="mod-groups" id="modules-container"></div>
+        </section>
+
+        <section class="cfg-card">
+          <div class="cfg-step-title">04 · White-Label Branding &amp; Security</div>
+          <div class="brand-grid">
+            <label>
+              <span>Workspace / Room Name</span>
+              <input type="text" id="brand-name" value="Nexus Maritime & Risk Ops" maxlength="44" />
+            </label>
+            <label>
+              <span>Hosting Model</span>
+              <select id="hosting-mode">
+                <option value="Dedicated AWS / GCP VPC">Dedicated Customer VPC (AWS/GCP/Azure)</option>
+                <option value="Air-Gapped On-Premise">Air-Gapped On-Premise Cluster</option>
+                <option value="SovDash Managed Single-Tenant">SovDash Managed Single-Tenant Cloud</option>
+              </select>
+            </label>
+          </div>
+          <div class="brand-row">
+            <div class="swatches" id="swatch-row">
+              <span class="mini-label">Accent:</span>
+            </div>
+            <div class="theme-toggle">
+              <span class="mini-label">Theme:</span>
+              <button type="button" id="theme-dark-btn" class="pill-btn active">Obsidian Dark</button>
+              <button type="button" id="theme-light-btn" class="pill-btn">Editorial Light</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT: LIVE INTERACTIVE PREVIEW & ARCHITECTURE OUTPUT -->
+      <div class="cfg-preview-col">
+        <div class="preview-frame" id="preview-frame">
+          <div class="pv-header">
+            <div class="pv-brand">
+              <span class="pv-dot" id="pv-dot"></span>
+              <span id="pv-title">Nexus Maritime &amp; Risk Ops</span>
+            </div>
+            <div class="pv-pills">
+              <span class="pv-chip" id="pv-scope-chip">GLOBAL 3D</span>
+              <span class="pv-chip live">● LIVE</span>
+            </div>
+          </div>
+
+          <div class="pv-stage">
+            <canvas id="pv-canvas" width="520" height="240"></canvas>
+            <div class="pv-overlay-tags" id="pv-overlay-tags"></div>
+            <div class="pv-kpi-strip" id="pv-kpi-strip"></div>
+          </div>
+
+          <div class="pv-spec">
+            <div class="pv-spec-head">
+              <span>RECOMMENDED ARCHITECTURE &amp; SCOPE</span>
+              <span id="pv-timeline" class="pv-time">2–4 WEEKS (PILOT)</span>
+            </div>
+            <div class="pv-spec-body" id="pv-spec-summary"></div>
+            <div class="pv-actions">
+              <button type="button" id="copy-spec-btn" class="btn-outline">Copy Architecture Spec (MD)</button>
+              <a id="request-build-link" href="https://sovdash.com/enterprise.html" target="_blank" rel="noopener noreferrer" class="btn-solid">
+                Request This Custom Build →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
